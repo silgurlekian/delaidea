@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { contact } from '../data/contact';
 import { asset } from '../data/projects';
 import { useLang } from '../i18n';
+import { Icon } from './Icon';
 
 export function Footer() {
   const { t } = useLang();
@@ -14,6 +15,7 @@ export function Footer() {
           <Link to="/proyectos">{t({ es: 'Proyectos', en: 'Projects' })}</Link>
           <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={contact.instagram} target="_blank" rel="noreferrer">Instagram</a>
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t({ es: 'Volver arriba', en: 'Back to top' })}<Icon to="up" size={16} /></button>
         </nav>
       </div>
     </footer>

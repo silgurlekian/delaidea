@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useParams } from 'react-router';
 import { Contact } from '../components/Contact';
-import { ProjectCard } from '../components/ProjectCard';
+import { Icon } from '../components/Icon';
+import { numberOf, ProjectCard } from '../components/ProjectCard';
 import { asset, projects, shots } from '../data/projects';
 import { useLang, type Text } from '../i18n';
 import { NotFound } from './NotFound';
@@ -39,16 +40,16 @@ export function ProjectPage() {
     <>
       <article key={p.slug}>
         <header className="wrap page intro">
-          <Link to="/proyectos" className="more back">{t({ es: 'Todos los proyectos', en: 'All projects' })}</Link>
+          <Link to="/proyectos" className="more"><Icon to="left" size={16} />{t({ es: 'Todos los proyectos', en: 'All projects' })}</Link>
+          <p className="eyebrow">{numberOf(p)} / {t(p.work)}</p>
           <h1>{p.name}</h1>
           <p className="lead">{t(p.summary)}</p>
           <dl>
             {p.client && <div><dt>{t({ es: 'Cliente', en: 'Client' })}</dt><dd>{p.client}</dd></div>}
-            <div><dt>{t({ es: 'Trabajo', en: 'Work' })}</dt><dd>{t(p.work)}</dd></div>
             {p.year && <div><dt>{t({ es: 'Año', en: 'Year' })}</dt><dd>{p.year}</dd></div>}
             {p.tech && <div><dt>{t({ es: 'Herramientas', en: 'Tools' })}</dt><dd>{p.tech}</dd></div>}
           </dl>
-          {p.link && <a className="btn" href={p.link.href} target="_blank" rel="noreferrer">{t(p.link.label)}</a>}
+          {p.link && <a className="btn" href={p.link.href} target="_blank" rel="noreferrer">{t(p.link.label)}<Icon /></a>}
         </header>
         {p.challenges && p.outcomes && (
           <div className="story" style={{ '--c': p.color } as CSSProperties}>
@@ -82,10 +83,10 @@ export function ProjectPage() {
         </div>
       </dialog>
 
-      <section className="wrap block">
-        <h2>{t({ es: 'Seguir mirando', en: 'Keep looking' })}</h2>
+      <section className="wash"><div className="wrap block">
+        <h2>{t({ es: 'Seguir mirando', en: 'Keep looking' })}<b>.</b></h2>
         <div className="grid">{next.map((n) => <ProjectCard key={n.slug} project={n} />)}</div>
-      </section>
+      </div></section>
       <Contact />
     </>
   );

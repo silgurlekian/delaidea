@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { asset } from '../data/projects';
 import { useLang } from '../i18n';
+import { Icon } from './Icon';
 
 export function Header() {
   const { t, lang, setLang } = useLang();
@@ -27,7 +28,8 @@ export function Header() {
         <nav id="menu" className={open ? 'open' : ''} aria-label={t({ es: 'Principal', en: 'Main' })}>
           <Link to="/proyectos">{t({ es: 'Proyectos', en: 'Projects' })}</Link>
           <Link to="/#servicios">{t({ es: 'Servicios', en: 'Services' })}</Link>
-          <Link to="/#contacto" className="btn small">{t({ es: 'Contacto', en: 'Contact' })}</Link>
+          <Link to="/#sobre-mi">{t({ es: 'Sobre mí', en: 'About' })}</Link>
+          <Link to="/#contacto" className="key">{t({ es: 'Contacto', en: 'Contact' })}<Icon size={15} /></Link>
           <button className="lang" lang={lang === 'es' ? 'en' : 'es'} onClick={() => setLang(lang === 'es' ? 'en' : 'es')}>
             {lang === 'es' ? 'English' : 'Español'}
           </button>

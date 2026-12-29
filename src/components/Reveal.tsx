@@ -10,7 +10,9 @@ export function Reveal() {
   const [cut, setCut] = useState(START);
   const touched = useRef(false);
 
-  // Una sola pasada al cargar para mostrar que el corte se mueve.
+  const box = useRef<HTMLElement>(null);
+
+  // Una sola pasada, al aparecer en pantalla, para mostrar que el corte se mueve.
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let frame = 0;
@@ -23,16 +25,21 @@ export function Reveal() {
       if (p < 1) frame = requestAnimationFrame(step);
       else setCut(START);
     };
-    const wait = setTimeout(() => { frame = requestAnimationFrame(step); }, 500);
-    return () => { clearTimeout(wait); cancelAnimationFrame(frame); };
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      frame = requestAnimationFrame(step);
+    }, { threshold: 0.5 });
+    seen.observe(box.current!);
+    return () => { seen.disconnect(); cancelAnimationFrame(frame); };
   }, []);
 
   return (
-    <figure className="reveal">
+    <figure className="reveal" ref={box}>
       <div className="screen" style={{ '--cut': `${cut}%` } as CSSProperties}>
-        <img src={asset('work/hero-final.webp')} width="1200" height="1240" fetchPriority="high"
+        <img src={asset('work/hero-final.webp')} width="1200" height="1240" loading="lazy"
           alt={t({ es: 'Pantalla final del panel de Bumeran', en: 'Final screen of the Bumeran dashboard' })} />
-        <img className="sketch" src={asset('work/hero-wireframe.webp')} width="1200" height="1240" fetchPriority="high"
+        <img className="sketch" src={asset('work/hero-wireframe.webp')} width="1200" height="1240" loading="lazy"
           alt={t({ es: 'Boceto de la misma pantalla', en: 'Wireframe of the same screen' })} />
         <span className="blade" aria-hidden="true" />
         <span className="grip" aria-hidden="true">
@@ -46,9 +53,9 @@ export function Reveal() {
           onChange={(e) => { touched.current = true; setCut(Number(e.target.value)); }} />
       </div>
       <figcaption>
-        <span>{t({ es: 'La idea', en: 'The idea' })}</span>
+        <span>{t({ es: 'Boceto', en: 'Sketch' })}</span>
         <span>{t({ es: 'Arrastrá para comparar', en: 'Drag to compare' })}</span>
-        <span>{t({ es: 'El sitio', en: 'The site' })}</span>
+        <span>{t({ es: 'Navegador', en: 'Browser' })}</span>
       </figcaption>
     </figure>
   );
