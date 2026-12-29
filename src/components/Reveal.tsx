@@ -38,9 +38,9 @@ export function Reveal() {
     <figure className="reveal" ref={box}>
       <div className="screen" style={{ '--cut': `${cut}%` } as CSSProperties}>
         <img src={asset('work/hero-final.webp')} width="1200" height="1240" loading="lazy"
-          alt={t({ es: 'Pantalla final del panel de Bumeran', en: 'Final screen of the Bumeran dashboard' })} />
+          alt={t({ es: 'Pantalla final del panel de estadísticas de Bumeran, con fotos, colores y datos', en: 'Final screen of the Bumeran statistics dashboard, with photos, colours and data' })} />
         <img className="sketch" src={asset('work/hero-wireframe.webp')} width="1200" height="1240" loading="lazy"
-          alt={t({ es: 'Boceto de la misma pantalla', en: 'Wireframe of the same screen' })} />
+          alt={t({ es: 'Boceto en blanco y negro de la misma pantalla, con recuadros y rótulos', en: 'Black and white wireframe of the same screen, with boxes and labels' })} />
         <span className="blade" aria-hidden="true" />
         <span className="grip" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>

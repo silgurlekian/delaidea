@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useParams } from 'react-router';
 import { Contact } from '../components/Contact';
 import { Icon } from '../components/Icon';
+import { NewTab } from '../components/NewTab';
 import { numberOf, ProjectCard } from '../components/ProjectCard';
 import { asset, projects, shots } from '../data/projects';
 import { useLang, type Text } from '../i18n';
@@ -27,7 +28,10 @@ export function ProjectPage() {
   const images = shots(p.slug);
   const next = [1, 2, 3].map((n) => projects[(index + n) % projects.length]);
   const move = (by: number) => setOpen((o) => (o === null ? o : (o + by + images.length) % images.length));
-  const alt = (i: number) => t({ es: `${p.name}, imagen ${i + 1} de ${images.length}`, en: `${p.name}, image ${i + 1} of ${images.length}` });
+  const alt = (i: number) => {
+    const n = t({ es: `${p.name}, captura ${i + 1} de ${images.length}`, en: `${p.name}, screenshot ${i + 1} of ${images.length}` });
+    return i ? n : `${n}. ${t(p.summary)}`;
+  };
 
   const column = (title: Text, items: Text[]) => (
     <section>
@@ -49,7 +53,7 @@ export function ProjectPage() {
             {p.year && <div><dt>{t({ es: 'Año', en: 'Year' })}</dt><dd>{p.year}</dd></div>}
             {p.tech && <div><dt>{t({ es: 'Herramientas', en: 'Tools' })}</dt><dd>{p.tech}</dd></div>}
           </dl>
-          {p.link && <a className="btn" href={p.link.href} target="_blank" rel="noreferrer">{t(p.link.label)}<Icon /></a>}
+          {p.link && <a className="btn" href={p.link.href} target="_blank" rel="noreferrer">{t(p.link.label)}<NewTab /><Icon /></a>}
         </header>
         {p.challenges && p.outcomes && (
           <div className="story" style={{ '--c': p.color } as CSSProperties}>
@@ -62,8 +66,8 @@ export function ProjectPage() {
         {images.length > 0 && <div className={`gallery ${p.frame ?? ''} ${images.length === 1 ? 'one' : ''}`} style={{ '--c': p.color } as CSSProperties}>
           <div className="wrap">
             {images.map(([w, h], i) => (
-              <button key={i} onClick={() => setOpen(i)} aria-label={t({ es: `Ampliar imagen ${i + 1}`, en: `Enlarge image ${i + 1}` })}>
-                <img src={asset(`work/${p.slug}-${i + 1}.webp`)} width={w} height={h} alt={alt(i)} loading={i ? 'lazy' : 'eager'} />
+              <button key={i} onClick={() => setOpen(i)} aria-label={t({ es: `Ampliar. ${alt(i)}`, en: `Enlarge. ${alt(i)}` })}>
+                <img src={asset(`work/${p.slug}-${i + 1}.webp`)} width={w} height={h} alt="" loading={i ? 'lazy' : 'eager'} />
               </button>
             ))}
           </div>
@@ -73,12 +77,12 @@ export function ProjectPage() {
       <dialog ref={dialog} onClose={() => setOpen(null)} aria-label={p.name}
         onKeyDown={(e) => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); }}>
         <div className="bar">
-          <span>{open !== null && `${open + 1} / ${images.length}`}</span>
+          <span role="status">{open !== null && `${open + 1} / ${images.length}`}</span>
           {images.length > 1 && <button onClick={() => move(-1)}>{t({ es: 'Anterior', en: 'Previous' })}</button>}
           {images.length > 1 && <button onClick={() => move(1)}>{t({ es: 'Siguiente', en: 'Next' })}</button>}
           <button onClick={() => setOpen(null)}>{t({ es: 'Cerrar', en: 'Close' })}</button>
         </div>
-        <div className="view" tabIndex={0} onClick={(e) => e.target === e.currentTarget && setOpen(null)}>
+        <div className="view" tabIndex={0} role="group" aria-label={t({ es: 'Imagen ampliada', en: 'Enlarged image' })} onClick={(e) => e.target === e.currentTarget && setOpen(null)}>
           {open !== null && <img src={asset(`work/${p.slug}-${open + 1}.webp`)} width={images[open][0]} height={images[open][1]} alt={alt(open)} />}
         </div>
       </dialog>
