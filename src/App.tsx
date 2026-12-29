@@ -1,40 +1,48 @@
-import React, { useEffect } from 'react';
-import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
-import { ThemeProvider } from './contexts/ThemeContext';
-import { RouteProvider, useRoute } from './contexts/RouteContext';
+import { useEffect } from 'react';
+import { Route, Routes, useLocation, useNavigationType } from 'react-router';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { HomePage } from './components/HomePage';
-import { ProjectDetailPage } from './components/ProjectDetailPage';
-import { Background } from './components/Background';
+import { LangProvider, useLang } from './i18n';
+import { metaFor } from './meta';
+import { Home } from './pages/Home';
+import { NotFound } from './pages/NotFound';
+import { ProjectPage } from './pages/ProjectPage';
+import { Projects } from './pages/Projects';
 
-function AppContent() {
-  const { currentRoute } = useRoute();
-  const { t } = useLanguage();
+function PageEffects() {
+  const { pathname, hash, key } = useLocation();
+  const nav = useNavigationType();
+  const { t } = useLang();
 
   useEffect(() => {
-    document.title = t('hero.title');
-  }, [t]);
+    document.title = t(metaFor(pathname).title);
+  }, [pathname, t]);
 
-  return (
-    <div className="min-h-screen relative" style={{ backgroundColor: '#ffffff' }}>
-      <Background />
-      <Header />
-      <div className="relative z-10">
-        {currentRoute === 'home' && <HomePage />}
-        {currentRoute === 'project-detail' && <ProjectDetailPage />}
-      </div>
-    </div>
-  );
+  useEffect(() => {
+    // Al volver atrás el navegador ya restaura la posición.
+    if (hash) {
+      const calm = nav === 'POP' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
+    } else if (nav !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash, key, nav]);
+
+  return null;
 }
 
-export default function App() {
+export function App() {
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        <RouteProvider>
-          <AppContent />
-        </RouteProvider>
-      </LanguageProvider>
-    </ThemeProvider>
+    <LangProvider>
+      <PageEffects />
+      <Header />
+      <main id="contenido" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/proyectos" element={<Projects />} />
+          <Route path="/proyectos/:slug" element={<ProjectPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </LangProvider>
   );
 }
