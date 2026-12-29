@@ -14,6 +14,16 @@ export function Contact() {
   const { t, lang } = useLang();
   const [picked, setPicked] = useState<number[]>([]);
   const [note, setNote] = useState('');
+  const [status, setStatus] = useState('');
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setStatus(t({ es: 'Email copiado.', en: 'Email copied.' }));
+    } catch {
+      setStatus(t({ es: `No se pudo copiar. El email es ${contact.email}`, en: `Could not copy. The email is ${contact.email}` }));
+    }
+  };
 
   const list = new Intl.ListFormat(lang, { type: 'conjunction' }).format(needs.filter((_, i) => picked.includes(i)).map((n) => {
     const s = t(n);
@@ -24,19 +34,17 @@ export function Contact() {
     note.trim(),
   ].filter(Boolean).join('\n\n');
 
-  const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
   const mail = `mailto:${contact.email}?subject=${encodeURIComponent(t({ es: 'Consulta desde la web', en: 'Enquiry from the website' }))}&body=${encodeURIComponent(message)}`;
 
   return (
-    <section className="contact" id="contacto">
+    <section className="contact" id="contacto" aria-labelledby="h-contacto">
       <div className="wrap">
         <div>
           <p className="eyebrow">{t({ es: 'Contacto', en: 'Contact' })}</p>
-          <h2>{t({ es: '¿Creamos algo juntos?', en: 'Shall we make something together?' })}</h2>
-          <p className="lead">{t({ es: 'Elegí qué necesitás y sumá un par de líneas. El mensaje se arma solo y lo mandás por donde te quede cómodo.', en: 'Pick what you need and add a couple of lines. The message writes itself and you send it however suits you.' })}</p>
+          <h2 id="h-contacto">{t({ es: '¿Creamos algo juntos?', en: 'Shall we make something together?' })}</h2>
+          <p className="lead">{t({ es: 'Elegí qué necesitás y sumá un par de líneas. El mensaje se arma solo y se abre en tu correo, listo para enviar.', en: 'Pick what you need and add a couple of lines. The message writes itself and opens in your email app, ready to send.' })}</p>
           <dl>
             <dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
-            <dt>WhatsApp</dt><dd><a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">{contact.phone}</a></dd>
             <dt>{t({ es: 'Dónde estoy', en: 'Based in' })}</dt><dd>Buenos Aires, Argentina</dd>
           </dl>
         </div>
@@ -53,9 +61,10 @@ export function Contact() {
           <label htmlFor="nota">{t({ es: 'Sobre el proyecto (opcional)', en: 'About the project (optional)' })}</label>
           <textarea id="nota" rows={4} value={note} onChange={(e) => setNote(e.target.value)} />
           <div className="actions">
-            <a className="btn" href={wa} target="_blank" rel="noreferrer">{t({ es: 'Seguir en WhatsApp', en: 'Continue in WhatsApp' })}<Icon /></a>
-            <a className="btn ghost" href={mail}>{t({ es: 'Seguir por email', en: 'Continue by email' })}<Icon /></a>
+            <a className="btn" href={mail}>{t({ es: 'Escribir el email', en: 'Write the email' })}<Icon /></a>
+            <button type="button" className="btn line" onClick={copy}>{t({ es: 'Copiar dirección', en: 'Copy address' })}</button>
           </div>
+          <p className="status" role="status">{status}</p>
         </div>
       </div>
     </section>

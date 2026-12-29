@@ -141,6 +141,10 @@ export const projects: Project[] = [
     summary: { es: 'Sitio institucional de una empresa de servicios.', en: 'Corporate site for a services company.' },
   },
   {
+    slug: 'stagefix', name: 'StageFix', client: 'StageFix', categories: ['web', 'ux'], work: { es: 'Diseño web', en: 'Web design' }, color: '#2F86C9',
+    summary: { es: 'Servicio técnico de sonido, iluminación, video y efectos para el mundo del espectáculo.', en: 'Repair service for sound, lighting, video and effects equipment in the entertainment industry.' },
+  },
+  {
     slug: 'clap-capacitacion', name: 'Clap Capacitación', client: 'Clap Capacitación', categories: ['web'], work: W.dev, tech: 'HTML5 / CSS3', color: '#17875A',
     summary: { es: 'Programas y workshops de capacitación para empresas.', en: 'Training programmes and workshops for companies.' },
   },

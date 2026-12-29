@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -17,6 +17,14 @@ function PageEffects() {
   useEffect(() => {
     document.title = t(metaFor(pathname).title);
   }, [pathname, t]);
+
+  // Al cambiar de página, el foco pasa al contenido para que el lector de pantalla lo anuncie.
+  const last = useRef(pathname);
+  useEffect(() => {
+    if (last.current === pathname) return;
+    last.current = pathname;
+    document.getElementById('contenido')?.focus({ preventScroll: true });
+  }, [pathname]);
 
   useEffect(() => {
     // Al volver atrás el navegador ya restaura la posición.

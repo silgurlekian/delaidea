@@ -18,11 +18,7 @@ const analytics = `<!-- Google tag (gtag.js) -->
       gtag('js', new Date());
       gtag('config', '${GA_ID}');
       document.addEventListener('click', function (e) {
-        var a = e.target.closest('a[href*="wa.me"], a[href^="mailto:"]');
-        if (!a) return;
-        gtag('event', 'generate_lead', {
-          method: a.href.indexOf('wa.me') > -1 ? 'whatsapp' : 'email'
-        });
+        if (e.target.closest('a[href^="mailto:"]')) gtag('event', 'generate_lead', { method: 'email' });
       });
     </script>`;
 
