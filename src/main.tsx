@@ -1,7 +1,12 @@
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter, MemoryRouter } from 'react-router';
+import '@fontsource-variable/urbanist/wght.css';
+import './styles.css';
+import { App } from './App';
 
-  import { createRoot } from "react-dom/client";
-  import App from "./App.tsx";
-  import "./index.css";
+const root = document.getElementById('root')!;
+const Router = import.meta.env.MODE === 'demo' ? MemoryRouter : BrowserRouter;
+const app = <Router><App /></Router>;
 
-  createRoot(document.getElementById("root")!).render(<App />);
-  
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

@@ -1,0 +1,9 @@
+# Hosting Apache (cPanel)
+ErrorDocument 404 /404.html
+RedirectMatch 301 ^/trabajos\.html$ /proyectos/
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
