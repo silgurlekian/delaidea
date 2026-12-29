@@ -18,4 +18,6 @@ npm run preview  # sirve build/ localmente
 
 ## Publicar
 
+`npm run build` incluye Google Analytics y registra como `generate_lead` cada clic a WhatsApp o email (`scripts/prerender.mjs`).
+
 Subir el contenido de `build/` a la raíz del hosting. El `.htaccess` incluido redirige la vieja `trabajos.html`.

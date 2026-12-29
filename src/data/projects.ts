@@ -12,8 +12,11 @@ export interface Project {
   summary: Text;
   client?: string;
   tech?: string;
+  year?: string;
+  challenges?: Text[];
+  outcomes?: Text[];
   link?: { href: string; label: Text };
-  /** Color de fondo de la tarjeta */
+  /** Color de fondo de la tarjeta. Sin capturas en media.json, la tarjeta muestra el nombre en grande. */
   color: string;
   /** Cómo se muestra la portada: ventana (por defecto), teléfono o foto a sangre */
   frame?: 'phone' | 'photo';
@@ -65,6 +68,23 @@ export const projects: Project[] = [
   {
     slug: 'conicet', name: 'App para Conicet', client: 'Conicet', categories: ['ux'], work: { es: 'Diseño y prototipo de aplicación', en: 'App design and prototype' }, color: '#8FE0D6', frame: 'phone',
     summary: { es: 'Aplicación para practicar lectura por niveles, con ayudas y recompensas.', en: 'Reading practice app with levels, hints and rewards.' },
+  },
+  {
+    slug: 'design-system-reencuentro', name: 'Design System: Reencuentro', client: 'Reencuentro (proyecto interno)', categories: ['ux', 'web'], color: '#5A2FC2',
+    work: { es: 'Diseño de producto y desarrollo frontend', en: 'Product design and frontend development' }, tech: 'Figma, React, TypeScript, Tailwind CSS, Storybook', year: '2025',
+    summary: { es: 'Design System creado desde cero para unificar la identidad visual y la experiencia en todos los productos de la empresa: marca, librería de componentes, documentación y tokens que conectan diseño y código.', en: 'Design System built from scratch to unify visual identity and experience across all company products: brand, component library, documentation, and tokens that connect design and code.' },
+    challenges: [
+      { es: 'Migrar productos heredados a la nueva librería sin interrupciones ni regresiones visuales.', en: 'Migrating legacy products to the new library without interruptions or visual regressions.' },
+      { es: 'Definir un versionado semántico (SemVer) claro y un flujo de publicación para comunicar los cambios a los equipos de desarrollo.', en: 'Setting up clear semantic versioning (SemVer) and a release workflow to communicate changes to development teams.' },
+      { es: 'Crear un sistema de tokens que sea la única fuente de verdad para diseño (Figma) y desarrollo (código).', en: 'Creating a token system that is the single source of truth for design (Figma) and development (code).' },
+      { es: 'Capacitar a los equipos en el uso del Design System y en la importancia de la consistencia y la accesibilidad.', en: 'Training teams to use the Design System and on why consistency and accessibility matter.' },
+    ],
+    outcomes: [
+      { es: 'Paleta, tipografías, espaciado y sombras centralizados y documentados, con una consistencia del 100 % en todos los productos.', en: 'Palette, typography, spacing and shadows centralised and documented, with 100% consistency across all products.' },
+      { es: 'Una librería de más de 50 componentes React, que redujo un 35 % el tiempo de desarrollo de nuevas funciones.', en: 'A library of more than 50 React components, which cut development time for new features by 35%.' },
+      { es: 'Documentación interactiva en Storybook, el principal recurso de colaboración entre diseño y desarrollo.', en: 'Interactive Storybook documentation, the main resource for collaboration between design and development.' },
+      { es: 'Pruebas visuales y de accesibilidad en CI/CD, para cumplir las pautas WCAG y prevenir regresiones.', en: 'Visual and accessibility tests in CI/CD, to meet WCAG guidelines and prevent regressions.' },
+    ],
   },
   {
     slug: 'pago-con-qr', name: 'Pago con QR', client: 'Banco Santander', categories: ['ux'], work: { es: 'Ejercicio de diseño UX/UI', en: 'UX/UI design exercise' }, tech: 'Figma', color: '#EC0000',

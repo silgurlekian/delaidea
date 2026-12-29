@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router';
 import { Contact } from '../components/Contact';
 import { ProjectCard } from '../components/ProjectCard';
 import { asset, projects, shots } from '../data/projects';
-import { useLang } from '../i18n';
+import { useLang, type Text } from '../i18n';
 import { NotFound } from './NotFound';
 
 export function ProjectPage() {
@@ -28,6 +28,13 @@ export function ProjectPage() {
   const move = (by: number) => setOpen((o) => (o === null ? o : (o + by + images.length) % images.length));
   const alt = (i: number) => t({ es: `${p.name}, imagen ${i + 1} de ${images.length}`, en: `${p.name}, image ${i + 1} of ${images.length}` });
 
+  const column = (title: Text, items: Text[]) => (
+    <section>
+      <h2>{t(title)}</h2>
+      <ul>{items.map((x) => <li key={x.es}>{t(x)}</li>)}</ul>
+    </section>
+  );
+
   return (
     <>
       <article key={p.slug}>
@@ -38,11 +45,20 @@ export function ProjectPage() {
           <dl>
             {p.client && <div><dt>{t({ es: 'Cliente', en: 'Client' })}</dt><dd>{p.client}</dd></div>}
             <div><dt>{t({ es: 'Trabajo', en: 'Work' })}</dt><dd>{t(p.work)}</dd></div>
+            {p.year && <div><dt>{t({ es: 'Año', en: 'Year' })}</dt><dd>{p.year}</dd></div>}
             {p.tech && <div><dt>{t({ es: 'Herramientas', en: 'Tools' })}</dt><dd>{p.tech}</dd></div>}
           </dl>
           {p.link && <a className="btn" href={p.link.href} target="_blank" rel="noreferrer">{t(p.link.label)}</a>}
         </header>
-        <div className={`gallery ${p.frame ?? ''} ${images.length === 1 ? 'one' : ''}`} style={{ '--c': p.color } as CSSProperties}>
+        {p.challenges && p.outcomes && (
+          <div className="story" style={{ '--c': p.color } as CSSProperties}>
+            <div className="wrap">
+              {column({ es: 'Desafíos', en: 'Challenges' }, p.challenges)}
+              {column({ es: 'Resultados', en: 'Outcomes' }, p.outcomes)}
+            </div>
+          </div>
+        )}
+        {images.length > 0 && <div className={`gallery ${p.frame ?? ''} ${images.length === 1 ? 'one' : ''}`} style={{ '--c': p.color } as CSSProperties}>
           <div className="wrap">
             {images.map(([w, h], i) => (
               <button key={i} onClick={() => setOpen(i)} aria-label={t({ es: `Ampliar imagen ${i + 1}`, en: `Enlarge image ${i + 1}` })}>
@@ -50,7 +66,7 @@ export function ProjectPage() {
               </button>
             ))}
           </div>
-        </div>
+        </div>}
       </article>
 
       <dialog ref={dialog} onClose={() => setOpen(null)} aria-label={p.name}
